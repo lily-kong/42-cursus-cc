@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mazegen"
+version = "1.0.0"
+description = "Reusable maze generator (perfect mazes and Pac-Man style boards)"
+readme = "mazegen/README.md"
+requires-python = ">=3.10"
+dependencies = ["pydantic>=2"]
+authors = [
+    { name = "yakong" },
+    { name = "thaga" }
+]
+license-files = ["LICENSE.md"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Typing :: Typed",
+]
+
+# フラット構成(mazegen/ と app/ と tests/ が並ぶ)では、
+# 配布するパッケージを明示しないとビルドエラーになる
+[tool.setuptools]
+packages = ["mazegen"]
+
+# 型ヒントを配布する印(py.typed)をパッケージに含める
+[tool.setuptools.package-data]
+mazegen = ["py.typed"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[tool.mypy]
+exclude = [
+    '^\.venv/',
+    '^venv/',
+    '^build/',
+    '^dist/',
+    '^\.git/',
+    '^.*\.egg-info/',
+]
