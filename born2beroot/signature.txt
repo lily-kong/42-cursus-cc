@@ -1,0 +1,1 @@
+Use the `sha1sum born2beroot.vdi` command to obtain the project's signature.
